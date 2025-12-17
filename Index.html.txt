@@ -1,0 +1,727 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Everly Carroll Jewelry — Brazil × Massachusetts</title>
+  <meta name="description" content="A jewelry boutique born in Massachusetts, made for Brazil. Founder Everly Carroll’s dream store—Berkshires calm, Boston edge, Brazil glow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+  <style>
+    :root{
+      --bg: #0b1413;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.09);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+
+
+      /* Brazil × MA palette */
+      --emerald: #21c08b;
+      --gold: #f6c453;
+      --ocean: #2f6cf6;
+      --cranberry: #b51a3a; /* Boston-ish accent */
+      --pine: #0f2d26;      /* Berkshires woods */
+
+
+      --ring: rgba(246,196,83,.35);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+      --radius2: 14px;
+      --max: 1120px;
+    }
+
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(33,192,139,.20), transparent 60%),
+        radial-gradient(700px 450px at 80% 25%, rgba(47,108,246,.18), transparent 60%),
+        radial-gradient(900px 650px at 60% 110%, rgba(181,26,58,.13), transparent 60%),
+        linear-gradient(180deg, #081110 0%, #060c0b 55%, #050807 100%);
+      overflow-x:hidden;
+    }
+
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width: var(--max); margin:0 auto; padding: 0 22px; }
+
+
+    /* Subtle “topographic + wave” texture */
+    .texture{
+      position: fixed; inset:0; pointer-events:none; opacity:.16;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.35) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,.28) 1px, transparent 1px),
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,.22) 1px, transparent 1px),
+        linear-gradient( to bottom, transparent, rgba(255,255,255,.06), transparent);
+      background-size: 120px 120px, 180px 180px, 220px 220px, 100% 100%;
+      mix-blend-mode: overlay;
+    }
+
+
+    header{
+      position: sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(6,12,11,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap: 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      letter-spacing:.2px;
+    }
+    .mark{
+      width:38px; height:38px; border-radius: 14px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(246,196,83,.95), transparent 60%),
+        radial-gradient(18px 18px at 70% 60%, rgba(33,192,139,.85), transparent 62%),
+        radial-gradient(18px 18px at 55% 35%, rgba(47,108,246,.75), transparent 62%),
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+    .brand h1{
+      font-family: Fraunces, serif;
+      font-size: 16.5px; margin:0; font-weight: 600;
+      line-height:1.05;
+    }
+    .brand p{ margin:0; font-size:12.5px; color:var(--muted); }
+
+
+    .links{ display:flex; align-items:center; gap: 14px; }
+    .links a{
+      font-size: 13px; color: var(--muted);
+      padding: 10px 10px; border-radius: 12px;
+      transition: .2s ease;
+    }
+    .links a:hover{ color: var(--text); background: rgba(255,255,255,.06); }
+
+
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      display:inline-flex; align-items:center; gap:10px;
+      transition: .2s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.085); }
+    .btn.primary{
+      border-color: rgba(246,196,83,.35);
+      background: linear-gradient(135deg, rgba(246,196,83,.22), rgba(33,192,139,.14));
+      box-shadow: 0 18px 45px rgba(0,0,0,.35), 0 0 0 6px rgba(246,196,83,.06);
+    }
+
+
+    /* Hero */
+    .hero{
+      padding: 46px 0 18px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items:stretch;
+    }
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-120px -120px auto auto;
+      width: 260px; height:260px;
+      background: radial-gradient(circle, rgba(33,192,139,.28), transparent 60%);
+      transform: rotate(15deg);
+      filter: blur(2px);
+    }
+    .panel::after{
+      content:"";
+      position:absolute; inset:auto -140px -140px auto;
+      width: 320px; height:320px;
+      background: radial-gradient(circle, rgba(47,108,246,.18), transparent 62%);
+      transform: rotate(-10deg);
+    }
+
+
+    .heroCopy{ padding: 30px; }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+    }
+    .dot{
+      width:8px; height:8px; border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 6px rgba(33,192,139,.10);
+    }
+    .heroCopy h2{
+      font-family: Fraunces, serif;
+      font-size: clamp(34px, 4.2vw, 52px);
+      line-height: 1.02;
+      margin: 16px 0 14px;
+      letter-spacing: .2px;
+    }
+    .heroCopy p{
+      margin:0 0 16px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.6;
+      max-width: 52ch;
+    }
+    .chips{ display:flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chip{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.84);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+    }
+    .heroActions{ display:flex; gap:12px; flex-wrap: wrap; margin-top: 22px; }
+
+
+    /* Side card */
+    .side{ padding: 22px; display:flex; flex-direction:column; gap: 14px; }
+    .miniCard{
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius2);
+      padding: 16px;
+    }
+    .miniCard h3{
+      margin:0 0 6px;
+      font-size: 13px;
+      letter-spacing:.2px;
+      color: rgba(255,255,255,.86);
+      text-transform: uppercase;
+    }
+    .miniCard p{ margin:0; color: var(--muted); font-size: 13.5px; line-height:1.55; }
+    .flagRow{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.11);
+      font-size: 12.5px;
+      color: rgba(255,255,255,.84);
+    }
+    .pill .smallDot{ width:8px; height:8px; border-radius: 999px; }
+    .smallDot.gold{ background: var(--gold); box-shadow: 0 0 0 6px rgba(246,196,83,.08); }
+    .smallDot.blue{ background: var(--ocean); box-shadow: 0 0 0 6px rgba(47,108,246,.08); }
+    .smallDot.red{ background: var(--cranberry); box-shadow: 0 0 0 6px rgba(181,26,58,.08); }
+
+
+    /* Sections */
+    section{ padding: 28px 0; }
+    .sectionTitle{
+      display:flex; align-items:end; justify-content:space-between;
+      gap: 14px; margin-bottom: 14px;
+    }
+    .sectionTitle h3{
+      font-family: Fraunces, serif;
+      font-size: 24px; margin:0;
+    }
+    .sectionTitle p{
+      margin:0; color: var(--muted); font-size: 13.5px; max-width: 50ch;
+    }
+
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.22);
+      position:relative;
+      overflow:hidden;
+    }
+    .card .icon{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(246,196,83,.22), rgba(33,192,139,.10));
+      border: 1px solid rgba(246,196,83,.25);
+      margin-bottom: 10px;
+    }
+    .card h4{ margin: 0 0 6px; font-size: 16px; }
+    .card p{ margin:0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+
+
+    /* Product tiles */
+    .products{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 14px;
+    }
+    .productBig{ padding: 22px; min-height: 320px; }
+    .productBig h4{ font-family: Fraunces, serif; font-size: 22px; margin: 0 0 10px; }
+    .productBig p{ margin:0 0 14px; color: var(--muted); line-height:1.65; }
+    .productStats{ display:flex; gap:10px; flex-wrap: wrap; margin-top: 12px; }
+    .stat{
+      padding: 10px 12px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      font-size: 12.5px; color: rgba(255,255,255,.84);
+    }
+    .productSide{ display:grid; gap: 14px; }
+    .tile{
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.045));
+      position:relative;
+      overflow:hidden;
+      min-height: 153px;
+    }
+    .tile::before{
+      content:"";
+      position:absolute; inset:-100px auto auto -90px;
+      width:220px; height:220px;
+      background: radial-gradient(circle, rgba(181,26,58,.20), transparent 60%);
+    }
+    .tile h5{ margin:0 0 6px; font-size: 15px; }
+    .tile p{ margin:0; color: var(--muted); font-size: 13.5px; line-height:1.55; }
+
+
+    /* Newsletter */
+    .newsletter{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    form{
+      display:flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    input{
+      flex: 1 1 240px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus{
+      border-color: rgba(246,196,83,.45);
+      box-shadow: 0 0 0 6px rgba(246,196,83,.08);
+    }
+    .small{
+      font-size: 12px;
+      color: rgba(255,255,255,.62);
+      line-height:1.5;
+      margin-top: 8px;
+    }
+
+
+    footer{
+      padding: 26px 0 34px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.70);
+      font-size: 13px;
+    }
+    .foot{
+      display:flex; justify-content:space-between; gap: 14px; flex-wrap: wrap;
+      align-items:center;
+    }
+    .social{
+      display:flex; gap: 10px; flex-wrap:wrap;
+    }
+    .social a{
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .social a:hover{ background: rgba(255,255,255,.07); }
+
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .products{ grid-template-columns: 1fr; }
+      .newsletter{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .links{ display:none; }
+    }
+
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: no-preference){
+      .float{
+        animation: float 8s ease-in-out infinite;
+      }
+      @keyframes float{
+        0%,100%{ transform: translateY(0px); }
+        50%{ transform: translateY(-6px); }
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+  <div class="texture"></div>
+
+
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <h1>Everly Carroll Jewelry</h1>
+            <p>Massachusetts roots • Brazil heart</p>
+          </div>
+        </a>
+
+
+        <nav class="links" aria-label="Site">
+          <a href="#story">Story</a>
+          <a href="#collections">Collections</a>
+          <a href="#values">Values</a>
+          <a href="#visit">Visit</a>
+        </nav>
+
+
+        <div class="cta">
+          <a class="btn" href="#visit">Get directions</a>
+          <a class="btn primary" href="#collections">Shop the launch</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="top" class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="heroGrid">
+        <div class="panel">
+          <div class="heroCopy">
+            <div class="kicker">
+              <span class="dot" aria-hidden="true"></span>
+              New boutique concept • coming to Brazil
+            </div>
+
+
+            <h2>
+              A little Berkshires calm.<br />
+              A little Boston edge.<br />
+              All Brazil glow.
+            </h2>
+
+
+            <p>
+              Everly Carroll spent years dreaming of a life shaped by sun, rhythm, and community—then decided to build it.
+              This is her jewelry studio: <strong>crafted with Massachusetts warmth</strong> and
+              <strong>made to shine in Brazil</strong>.
+            </p>
+
+
+            <div class="chips">
+              <span class="chip">Hand-finished details</span>
+              <span class="chip">Everyday gold tones</span>
+              <span class="chip">Coastal-inspired stones</span>
+              <span class="chip">Gift-ready packaging</span>
+            </div>
+
+
+            <div class="heroActions">
+              <a class="btn primary" href="#newsletter">Join the early list</a>
+              <a class="btn" href="#story">Meet Everly</a>
+              <a class="btn" href="#collections">Browse collections</a>
+            </div>
+
+
+            <p class="small" style="margin-top:14px">
+              <strong>PT-BR:</strong> Uma joalheria delicada com alma de Massachusetts e brilho do Brasil.
+            </p>
+          </div>
+        </div>
+
+
+        <aside class="panel float" aria-label="Highlights">
+          <div class="side">
+            <div class="miniCard">
+              <h3>Founder</h3>
+              <p>
+                <strong>Everly Carroll</strong> — raised between the Berkshires and Boston,
+                moving her dream to Brazil: a cozy storefront where jewelry feels personal, not precious.
+              </p>
+              <div class="flagRow" aria-hidden="true">
+                <span class="pill"><span class="smallDot gold"></span> Berkshire softness</span>
+                <span class="pill"><span class="smallDot red"></span> Boston confidence</span>
+                <span class="pill"><span class="smallDot blue"></span> Brazil energy</span>
+              </div>
+            </div>
+
+
+            <div class="miniCard">
+              <h3>Opening vibe</h3>
+              <p>
+                Sunlit shelves, warm wood, subtle city lines, and tropical accents—designed for a Brazilian audience
+                with a New England story behind it.
+              </p>
+            </div>
+
+
+            <div class="miniCard">
+              <h3>First drop</h3>
+              <p>
+                “Coast & Cobblestone” — pieces inspired by ocean light, historic streets, and bright Brazilian color.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+    <!-- STORY -->
+    <section id="story">
+      <div class="sectionTitle">
+        <div>
+          <h3>Everly’s story</h3>
+          <p>From the mountains of Western Massachusetts to the streets of Boston—then to Brazil.</p>
+        </div>
+      </div>
+
+
+      <div class="grid3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🌲</div>
+          <h4>The Berkshires</h4>
+          <p>
+            Slow mornings, forest air, and handmade markets—Everly learned that “cute” can still be
+            thoughtful and well-made.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🧱</div>
+          <h4>Boston</h4>
+          <p>
+            Sharp lines, history, and confidence. The city taught her to design pieces that hold their own:
+            simple, bold, wearable.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">☀️</div>
+          <h4>Brazil</h4>
+          <p>
+            Warmth, color, and community. The store is built to belong—Portuguese-first friendly, and made for
+            everyday shine.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- COLLECTIONS -->
+    <section id="collections">
+      <div class="sectionTitle">
+        <div>
+          <h3>Collections</h3>
+          <p>Soft, charming pieces that feel at home in Brazil—carrying a Massachusetts signature.</p>
+        </div>
+      </div>
+
+
+      <div class="products">
+        <div class="card productBig">
+          <h4>Coast & Cobblestone</h4>
+          <p>
+            Gold-toned favorites, sea-glass hues, and clean silhouettes—designed for daily wear and gift-giving.
+            Think: Cape breeze meets Rio light.
+          </p>
+
+
+          <div class="productStats">
+            <div class="stat">✨ Minimal + charming</div>
+            <div class="stat">🌊 Ocean-inspired stones</div>
+            <div class="stat">🎁 Gift-ready unboxing</div>
+            <div class="stat">🇧🇷 PT-BR friendly care cards</div>
+          </div>
+
+
+          <div class="heroActions" style="margin-top:18px">
+            <a class="btn primary" href="#newsletter">Get launch alerts</a>
+            <a class="btn" href="#visit">Visit the shop</a>
+          </div>
+
+
+          <p class="small">
+            <strong>PT-BR:</strong> Peças delicadas para usar todo dia — fáceis de combinar, perfeitas para presentear.
+          </p>
+        </div>
+
+
+        <div class="productSide">
+          <div class="tile">
+            <h5>Mountain Pearl</h5>
+            <p>Soft pearl tones + warm metal—Berkshires calm in a tiny, luminous piece.</p>
+          </div>
+          <div class="tile">
+            <h5>City Line</h5>
+            <p>Clean, architectural shapes—Boston-inspired silhouettes that feel modern anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VALUES -->
+    <section id="values">
+      <div class="sectionTitle">
+        <div>
+          <h3>What the brand stands for</h3>
+          <p>Design you can feel good about—simple, warm, and made to last beyond a trend.</p>
+        </div>
+      </div>
+
+
+      <div class="grid3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🫶</div>
+          <h4>Made to be worn</h4>
+          <p>Pieces that look elevated without feeling “too much.” Comfortable, lightweight, daily-friendly.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🧼</div>
+          <h4>Care made simple</h4>
+          <p>Easy cleaning + clear instructions in EN/PT. Jewelry should fit your life, not complicate it.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🌿</div>
+          <h4>Thoughtful details</h4>
+          <p>Soft packaging, handwritten touches, and a boutique experience—online and in-store.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VISIT -->
+    <section id="visit">
+      <div class="sectionTitle">
+        <div>
+          <h3>Visit in Brazil</h3>
+          <p>Add your city and address later—this section is ready for your final storefront details.</p>
+        </div>
+      </div>
+
+
+      <div class="newsletter">
+        <div class="card">
+          <h4 style="margin:0 0 10px; font-family:Fraunces,serif;">Storefront details</h4>
+          <p style="margin:0;color:var(--muted);line-height:1.65;">
+            <strong>Planned location:</strong> Brazil (city TBD)<br/>
+            <strong>Hours:</strong> Tue–Sat • 10:00–18:00 (placeholder)<br/>
+            <strong>WhatsApp:</strong> +55 (00) 00000-0000 (placeholder)
+          </p>
+          <div class="heroActions" style="margin-top:16px">
+            <a class="btn primary" href="#newsletter">Get opening updates</a>
+            <a class="btn" href="#collections">See collections</a>
+          </div>
+          <p class="small">
+            Tip: swap placeholders with your real address + embed a Google Map iframe when ready.
+          </p>
+        </div>
+
+
+        <div class="card" id="newsletter">
+          <h4 style="margin:0 0 10px; font-family:Fraunces,serif;">Join the early list</h4>
+          <p style="margin:0;color:var(--muted);line-height:1.65;">
+            Be first to know about the launch, limited drops, and opening day perks.<br/>
+            <span class="small"><strong>PT-BR:</strong> Receba novidades, lançamentos e vantagens de inauguração.</span>
+          </p>
+
+
+          <form onsubmit="return handleSignup(event)">
+            <input id="email" type="email" required placeholder="Email address / Seu e-mail" aria-label="Email address">
+            <button class="btn primary" type="submit">Notify me</button>
+          </form>
+          <div id="msg" class="small" role="status" aria-live="polite"></div>
+          <p class="small">
+            No spam. Just sparkly updates. You can unsubscribe anytime.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <footer>
+      <div class="foot">
+        <div>
+          © <span id="year"></span> Everly Carroll Jewelry • Brazil × Massachusetts
+          <div class="small" style="margin-top:6px;">
+            Designed as a landing page template — update collections, pricing, and links when ready.
+          </div>
+        </div>
+
+
+        <div class="social" aria-label="Social links">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+          <a href="#" aria-label="WhatsApp">WhatsApp</a>
+          <a href="mailto:hello@everlycarroll.com" aria-label="Email">Email</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+
+    function handleSignup(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg');
+
+
+      // Demo-only: replace this with your Mailchimp/Klaviyo/Formspree endpoint
+      msg.textContent = `Thanks! We'll email ${email} with launch updates. (Demo form — not yet connected)`;
+      msg.style.color = "rgba(255,255,255,.75)";
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
